@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+scikit-learn
+numpy
+SQLAlchemy
+pyodbc
+python-dotenv
+faster-whisper
+python-docx
+requests
+pytesseract
+Pillow

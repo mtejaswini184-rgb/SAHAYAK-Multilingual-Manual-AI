@@ -1,0 +1,21 @@
+DEMO MACHINE OPERATING MANUAL
+
+1. STARTING THE MACHINE
+Before starting, inspect the machine and make sure the work area is clear.
+Turn the main power switch to ON. Press the green START button.
+The status indicator should show READY.
+
+2. STOPPING THE MACHINE
+Press the red STOP button to stop normal operation.
+For an emergency, press the EMERGENCY STOP button immediately.
+
+3. SAFETY
+Wear the required protective equipment. Do not operate the machine if guards are missing.
+Do not touch moving parts while the machine is running.
+
+4. DAILY CHECK
+Check the power cable, guards, switches and indicator lights before operation.
+Report any abnormal sound, smell or visible damage to the supervisor.
+
+5. RESET
+After a fault, switch the machine to STOP, identify the cause, and follow the approved reset procedure.

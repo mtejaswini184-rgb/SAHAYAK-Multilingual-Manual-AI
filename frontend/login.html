@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak | Login</title>
+    <link rel="stylesheet" href="./login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-brand-panel">
+
+            <div class="login-brand">
+                <div class="brand-mark large">S</div>
+
+                <div>
+                    <div class="brand-name">SAHAYAK</div>
+                    <div class="brand-subtitle">
+                        Manual intelligence
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-copy">
+
+                <span class="eyebrow">
+                    WORKPLACE ASSISTANT
+                </span>
+
+                <h1>
+                    Understand manuals.<br>
+                    <span>Work safer.</span>
+                </h1>
+
+                <p>
+                    Ask questions from approved workplace manuals
+                    in the language you understand best.
+                </p>
+
+                <div class="feature-list">
+                    <div>✓ Manual-grounded answers</div>
+                    <div>✓ Text and voice questions</div>
+                    <div>✓ Multilingual support</div>
+                </div>
+
+            </div>
+
+            <div class="login-footer">
+                SQL Server • Local AI • Multilingual RAG
+            </div>
+
+        </section>
+
+
+        <section class="login-form-panel">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    S
+                </div>
+
+                <div class="form-heading">
+
+                    <span class="eyebrow">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>
+                        Sign in to Sahayak
+                    </h2>
+
+                    <p>
+                        Use your workplace account to continue.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm" novalidate>
+
+                    <label for="loginEmail">
+                        Email
+                    </label>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="you@company.com"
+                        required
+                    >
+
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            id="togglePassword"
+                            type="button"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        id="loginButton"
+                        class="login-button"
+                        type="submit"
+                    >
+                        Sign in →
+                    </button>
+
+
+                    <div
+                        id="loginMessage"
+                        class="login-message"
+                        role="alert"
+                    ></div>
+
+                </form>
+
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+
+                <button
+                    id="registerButton"
+                    class="secondary-login-button"
+                    type="button"
+                >
+                    Create a new account
+                </button>
+
+
+                <p class="demo-login">
+                    For a college demo, create an account once
+                    and use it for your presentation.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="./login.js"></script>
+
+</body>
+</html>

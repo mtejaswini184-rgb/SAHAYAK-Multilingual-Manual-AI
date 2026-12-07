@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak | Manual Intelligence</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <div class="brand-block">
+                <div class="brand-mark">S</div>
+                <div>
+                    <div class="brand-name">SAHAYAK</div>
+                    <div class="brand-subtitle">Manual intelligence</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section-title">WORKSPACE</div>
+            <nav class="nav-list">
+                <button class="nav-item active" data-view="home">
+                    <span class="nav-icon">⌂</span>
+                    <span>Home / Assistant</span>
+                </button>
+                <button class="nav-item" data-view="history">
+                    <span class="nav-icon">◴</span>
+                    <span>History</span>
+                </button>
+                <button class="nav-item" data-view="manuals">
+                    <span class="nav-icon">▥</span>
+                    <span>Uploaded manuals</span>
+                    <span id="manualCount" class="nav-count">0</span>
+                </button>
+                <button class="nav-item" data-view="saved">
+                    <span class="nav-icon">♡</span>
+                    <span>Saved answers</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-section-title">SUPPORT</div>
+            <nav class="nav-list">
+                <button class="nav-item" id="safetyButton">
+                    <span class="nav-icon">◉</span>
+                    <span>Safety contacts</span>
+                </button>
+                <button class="nav-item" id="helpButton">
+                    <span class="nav-icon">?</span>
+                    <span>Help & training</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+
+            <div class="user-card">
+                <div class="avatar" id="userAvatar">U</div>
+                <div class="user-meta">
+                    <strong id="userName">User</strong>
+                    <span id="userRole">Operator</span>
+                </div>
+                <button class="icon-button" id="logoutButton" title="Log out" aria-label="Log out">↪</button>
+            </div>
+            <button class="signout-link" id="signoutLink">Sign out</button>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <div>
+                    <div class="greeting" id="greeting">Good morning</div>
+                    <div class="sub-greeting">Manual-backed guidance for safer work.</div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="hardware-pill" id="systemBadge">● Software mode</div>
+                    <button class="notification-button" id="notificationButton" aria-label="Notifications">♧</button>
+                </div>
+            </header>
+
+            <main class="dashboard">
+                <section id="homeView" class="view active-view">
+                    <div class="page-heading">
+                        <div>
+                            <h1>Ask SAHAYAK</h1>
+                            <p>Clear, manual-backed guidance for safer work.</p>
+                        </div>
+                        <div class="approved-badge">✓ Answers from approved manuals</div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="main-column">
+                            <section class="panel question-panel">
+                                <div class="panel-title-row">
+                                    <div>
+                                        <h2>Question &amp; Answer</h2>
+                                        <p>Ask by typing or speaking in your preferred language.</p>
+                                    </div>
+                                    <button id="stopButton" class="stop-button" type="button" title="Stop the current operation">■ Stop</button>
+                                </div>
+
+                                <div class="question-toolbar">
+                                    <label class="field-label" for="manual">Manual</label>
+                                    <select id="manual" class="select-control" aria-label="Select manual"></select>
+                                    <label class="field-label language-label" for="language">Language</label>
+                                    <select id="language" class="select-control language-select" aria-label="Select answer language">
+                                        <option>English</option>
+                                        <option>Hindi</option>
+                                        <option>Telugu</option>
+                                        <option>Tamil</option>
+                                        <option>Kannada</option>
+                                        <option>Malayalam</option>
+                                    </select>
+                                </div>
+
+                                <div class="question-input-wrap">
+                                    <textarea id="question" class="question-input" rows="3" placeholder="Ask about safety, operation, or maintenance..."></textarea>
+                                    <div class="input-actions">
+                                        <span id="inputHint" class="input-hint">Text input ready</span>
+                                        <div class="input-buttons">
+                                            <button id="voiceButton" class="secondary-button" type="button">🎙 Speak</button>
+                                            <button id="askButton" class="primary-button" type="button">Ask ↗</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="status" class="status-message" role="status" aria-live="polite"></div>
+
+                                <div id="answerBox" class="answer-box hidden">
+                                    <div class="answer-header">
+                                        <div class="answer-label"><span class="answer-icon">✦</span> Manual-grounded answer</div>
+                                        <span id="confidenceBadge" class="confidence-badge">Ready</span>
+                                    </div>
+                                    <div id="answerText" class="answer-text"></div>
+                                    <div id="safetyNote" class="safety-note hidden"></div>
+                                    <div class="answer-footer">
+                                        <div id="sourceInfo" class="source-info"></div>
+                                        <div class="answer-actions">
+                                            <button id="saveAnswerButton" class="tiny-button" type="button">♡ Save answer</button>
+                                            <button id="readButton" class="tiny-button" type="button">◖ Listen</button>
+                                            <button id="copyButton" class="tiny-button" type="button">▣ Copy</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="lower-grid">
+                                <section class="panel compact-panel">
+                                    <div class="panel-title-row compact">
+                                        <div>
+                                            <h2>Uploaded manuals</h2>
+                                            <p id="manualSummary">Your approved manuals</p>
+                                        </div>
+                                        <button id="uploadTrigger" class="round-add" type="button" title="Upload manual">+</button>
+                                    </div>
+                                    <input id="pdf" class="hidden-file-input" type="file" accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+                                    <div id="manualList" class="manual-list"></div>
+                                    <div class="panel-link" data-view-target="manuals">View all manuals →</div>
+                                    <div id="uploadMsg" class="inline-message"></div>
+                                </section>
+
+                                <section class="panel compact-panel">
+                                    <div class="panel-title-row compact">
+                                        <div>
+                                            <h2>Recent questions</h2>
+                                            <p>Your recent manual questions</p>
+                                        </div>
+                                        <button id="refreshHistoryButton" class="plain-icon" type="button" title="Refresh history">↻</button>
+                                    </div>
+                                    <div id="recentQuestions" class="recent-list"></div>
+                                    <div class="panel-link" data-view-target="history">Open full history →</div>
+                                </section>
+                            </div>
+                        </div>
+
+                        <aside class="assistant-column">
+                            <section class="panel mini-chat-panel">
+                                <div class="mini-chat-header">
+                                    <div class="assistant-title">
+                                        <div class="assistant-icon">✦</div>
+                                        <div>
+                                            <strong>Sahayak साथी</strong>
+                                            <span>• Here to help · Online</span>
+                                        </div>
+                                    </div>
+                                    <button class="plain-icon" id="miniMenuButton" type="button" aria-label="Assistant options">•••</button>
+                                </div>
+                                <div class="mini-chat-note">⚠ Reply in English or हिन्दी — I'll understand.</div>
+                                <div id="miniChat" class="mini-chat-body"></div>
+                                <div class="suggested-title">Suggested follow-up</div>
+                                <div class="suggestion-list">
+                                    <button class="suggestion" type="button" data-question="Show me the isolation points">Show me the isolation points</button>
+                                    <button class="suggestion" type="button" data-question="What should I check before starting?">What should I check before starting?</button>
+                                </div>
+                                <div class="connected-manual">
+                                    <div class="connected-icon">▣</div>
+                                    <div>
+                                        <span>Current context</span>
+                                        <strong id="connectedManualName">No manual selected</strong>
+                                    </div>
+                                    <span class="connected-status">● Manual connected</span>
+                                </div>
+                                <div class="mini-followup">
+                                    <input id="followupInput" type="text" placeholder="Ask a follow-up...">
+                                    <button id="followupButton" type="button" aria-label="Send follow-up">➤</button>
+                                </div>
+                                <div class="emergency-note">For emergencies, follow your plant's safety procedure.</div>
+                            </section>
+
+                            <section class="panel hardware-panel">
+                                <div class="hardware-header">
+                                    <div>
+                                        <span class="eyebrow">SYSTEM</span>
+                                        <h3>Software services</h3>
+                                    </div>
+                                    <span id="ledStatus" class="led-status ready">● Ready</span>
+                                </div>
+                                <p id="systemPanel">SAHAYAK is running as a software-only application.</p>
+                                <div class="led-row">
+                                    <span id="ledReady" class="led-chip active">● Ready</span>
+                                    <span id="ledProcess" class="led-chip">● Processing</span>
+                                    <span id="ledDone" class="led-chip">● Done</span>
+                                    <span id="ledError" class="led-chip">● Error</span>
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+                </section>
+
+                <section id="historyView" class="view">
+                    <div class="page-heading">
+                        <div>
+                            <h1>Conversation history</h1>
+                            <p>Review questions and answers from your current account.</p>
+                        </div>
+                        <button id="clearHistoryButton" class="danger-outline" type="button">⌫ Clear history</button>
+                    </div>
+                    <section class="panel full-panel">
+                        <div id="history" class="history-list"></div>
+                    </section>
+                </section>
+
+                <section id="manualsView" class="view">
+                    <div class="page-heading">
+                        <div>
+                            <h1>Uploaded manuals</h1>
+                            <p>Upload approved PDF, DOC, DOCX, or TXT manuals and use them as the knowledge source.</p>
+                        </div>
+                        <button id="manualUploadPageButton" class="primary-button" type="button">+ Upload manual</button>
+                    </div>
+                    <section class="panel full-panel">
+                        <div id="manualsPageList" class="manuals-page-list"></div>
+                    </section>
+                </section>
+
+                <section id="savedView" class="view">
+                    <div class="page-heading">
+                        <div>
+                            <h1>Saved answers</h1>
+                            <p>Quickly access answers you chose to keep for later.</p>
+                        </div>
+                    </div>
+                    <section class="panel full-panel">
+                        <div id="savedAnswers" class="saved-list"></div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button id="modalClose" class="modal-close" type="button" aria-label="Close">×</button>
+            <h2 id="modalTitle">Help</h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
